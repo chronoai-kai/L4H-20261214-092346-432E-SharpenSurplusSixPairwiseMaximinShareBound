@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "第 2 项还问余量十九及额外物品下的端点达到，当前条目对应其中余量六分句。",
+      "clause": "source",
+      "conclusion": "原问的 sharpen 由严格低于现有最强统一阈值表达。",
+      "definitions": "README 的来源段落定位 arXiv:2612.14349v1 第 6 节第 2 项，Lean 文档注释标明同一节次、项次和余量六范围。",
+      "dependencies": "论文首页核对作者、题名、v1 与 2026-12-09。第 7 页核对原问及推论 2，第 12 页表 2 和第 14 页附录 C.3–C.4 核对分数及提升，第 16 页参考文献核对 Malek 的题名、Zenodo 版本 1.0 与 DOI。",
+      "hypotheses": "题面沿用推论 2 的严格正整数可加类与恰好余量六。",
+      "nonvacuity": "推论 2 覆盖所有 n≥3 并给出可比较的正整数实例。",
+      "quantifiers": "原问以推论 2 的全尺寸基线为背景。冻结题面把余量六分句具体化为一个共用 q 和所有 n≥3 的量词次序。",
+      "scope_and_credit": "原问和固定余量提升归 Haoyu Wu、Zhe Hou 与 Jin Song Dong。配套存档 LP 实例归 Aafi Khan Malek。README 的英文来源、登记的双语来源、作者次序、引文定位和 DOI 与固定论文相符。 [原问](https://arxiv.org/pdf/2612.14349v1#page=7) [精确基线](https://arxiv.org/pdf/2612.14349v1#page=14) [复现档案](https://doi.org/10.5281/zenodo.24774473)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0 为区间的包含端点，存档基线为排除端点。所求见证的得分界仍允许等于 q。",
+      "clause": "uniform-rational-bound",
+      "conclusion": "目标判定是否有一个跨所有规模的严格改进因子。",
+      "definitions": "WuSurplusSix.malekBarrier 的有理分子与分母逐位对应题面和附录 C.3–C.4。",
+      "dependencies": "使用论文推论 2 和附录 C.3–C.4 的精确分数，以及有理非负乘法的保序性。",
+      "hypotheses": "0≤q，且 q 严格小于该正分数。分子小于分母，故 q<1。",
+      "nonvacuity": "有理区间含 0 及正有理数。因子的可选范围与存在符合条件的估值实例是两项义务。",
+      "quantifiers": "∃q∈ℚ 在 ∀n 之前，q 对全部人数和分配共用。",
+      "scope_and_credit": "推论 2 在每个 n≥3、m=n+6 分别达到 78/79、5340614/5410783 与 73418961428898171/74384579640240188。精确有理比较给出 q_Malek<5340614/5410783<78/79<1。附录 C.3 呈报 Malek 的存档 LP 权重经 10¹⁸ 缩放的精确值，C.4 用原第 0 行的切分阈值和定理 6 保留这个值。Malek 档案标题的 1223/1239 严格更大。 [推论 2](https://arxiv.org/pdf/2612.14349v1#page=7) [附录 C.3–C.4](https://arxiv.org/pdf/2612.14349v1#page=14)",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=3 包含在内。n<3 的蕴含前件不成立。零单件权重无法满足正性。",
+      "clause": "agent-range-and-profile",
+      "conclusion": "每个所求规模存在一份正整数可加估值，之后检验全部分配。",
+      "definitions": "权重函数提供每位参与者对每件物品的单件权重。全称正性施加在全部条目上。",
+      "dependencies": "依赖 Weights 的有限索引和 value 的可加求和。",
+      "hypotheses": "人数用 ℕ 表示，3≤n 与题面的整数 n≥3 取值相同。自然数权重逐项严格大于零。",
+      "nonvacuity": "n=3 是实际需满足的规模。各规模的全一权重表说明所量化的估值类型有元素。",
+      "quantifiers": "在选定 q 后，对每个 n≥3 选同一实例用于该 n 的所有所有者函数。实例可随 n 变化。",
+      "scope_and_credit": "这组量词对应固定论文推论 2 的余量六基线范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 n=3 时维数为三人九件。任意增长的 n 始终保持差为六。",
+      "clause": "dimensions",
+      "conclusion": "权重矩阵和所有者函数使用相同的参与者与物品域。",
+      "definitions": "Fin n 恰有 n 个元素，Fin (n + 6) 恰有 n+6 个元素。每件物品是一个不可分的索引。",
+      "dependencies": "依赖 Fin 的有限基数及自然数加法。",
+      "hypotheses": "每个规模的物品数比参与者数恰好多六件，参与者人数至少三人。该等式固定了余量，防止目标扩展到其它余量。",
+      "nonvacuity": "对每个 n≥3，两个索引域均非空且有限。",
+      "quantifiers": "同一个 n 决定两类有限索引，在给定规模后量化权重和所有者函数。",
+      "scope_and_credit": "余量十九、在基例之外增加物品，以及固定四人八件或九件的不存在性都属于论文中的其他问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集和为 0。非空束至少含一个正权重，故价值严格为正。",
+      "clause": "additive-values",
+      "conclusion": "价值由单件权重可加地决定，对自有束、切分两侧使用同一估值。",
+      "definitions": "value 对 goods 中的各物品求和，公式是 vᵢ(S)=∑_{g∈S}wᵢg。",
+      "dependencies": "依赖 BigOperators、Finset 求和和权重行。",
+      "hypotheses": "目标第 32 行施加逐项严格正性，权重和值为自然数。",
+      "nonvacuity": "全一权重表定义了可加估值，所有有限束均有值。",
+      "quantifiers": "每个给定的参与者 i 在任意有限物品子集上使用其自己的权重行。",
+      "scope_and_credit": "对应论文第 2 节的严格正可加估值在整数权重上的限制。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "函数无需满射，允许某些参与者的原像为空。全部物品仍分配给某个参与者。",
+      "clause": "complete-allocations",
+      "conclusion": "每个完整带标号划分相应于唯一所有者函数，两种分配表示逐一对应。",
+      "definitions": "bundle 是所有者函数在给定标号上的原像。各束两两不交，并集为有限物品全集。",
+      "dependencies": "依赖 Allocation、Finset.univ 与按所有者过滤。",
+      "hypotheses": "所有者函数具全定义域。束允许为空。",
+      "nonvacuity": "把所有物品分给参与者 0 是完整分配，故全称分配域非空。",
+      "quantifiers": "目标第 33 行对各完整所有者函数普遍量化。每个物品恰有一个值于 Fin n 的所有者。",
+      "scope_and_credit": "与论文第 2 节的空束约定及冻结双语假设一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空侧产生 0。正整数权重下，池有少于两件物品时 μ=0，池有至少两件物品时可产生正切分。",
+      "clause": "ordered-pair-benchmark",
+      "conclusion": "见证值至多为 μ，每个正 μ 都有实现它的有限切分，由此可用切分见证表示正基准的比值界。",
+      "definitions": "pool 为两束并集，part 和 pool 内补集构成切分，cutValue 为两侧价值的最小值。题面的 μ 是这些最小值的最大值。",
+      "dependencies": "依赖两束并集、有限集合差、有限极值达到和同一 i 的加性价值。",
+      "hypotheses": "part⊆pool、i≠j、0<cutValue 是见证条件。",
+      "nonvacuity": "每个池有有限且非空的切分候选集合，最大值可达到。",
+      "quantifiers": "对每个分配存在有序 i≠j 以及并集内的子集 T。两侧均按第一位参与者 i 估值。",
+      "scope_and_credit": "与论文第 2 节两路最大最小份额及登记的双语公式一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "所有基准为零时，得分为 1，且无正切分见证，两种条件均不成立。若有正基准且自有束价值为 0，该对比值为 0，可给出 q=0 的单分配见证。",
+      "clause": "allocation-score",
+      "conclusion": "若 vᵢ(Aᵢ)≤qc，则比值≤q。若得分≤q，则有限最小值给出一个正基准有序对，取实现 μ 的切分即得 vᵢ(Aᵢ)≤qμ。",
+      "definitions": "正见证值 c≤μ。相应比值为 vᵢ(Aᵢ)/μ，取与 1 的最小值等价于统一以 1 封顶。",
+      "dependencies": "依赖 q∈[0,1)、正分母的有理序运算和切分极值达到。",
+      "hypotheses": "q≥0 允许以 c≤μ 推出 qc≤qμ。分母为正，且 q<1 保证封顶值 1 无法给出得分≤q。",
+      "nonvacuity": "有限有序对与 1 组成非空的取最小值集合，正基准比值均有定义。",
+      "quantifiers": "每个分配的得分取全部正基准有序对的比值与 1 的最小值。对 q<1，该分配得分≤q 等价于存在一个这样的有序对及切分见证。",
+      "scope_and_credit": "题面沿用论文第 2 节截断比值和零基准省略的约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最优因子等于 q 时满足结论。任何一个得分>q 的完整分配都排除该实例在这个 q 下充当见证。",
+      "clause": "optimal-factor-at-most-q",
+      "conclusion": "对所有分配得分≤q 当且仅当最大得分≤q。否定目标要求每个候选 q 都存在某个 n≥3，使该规模每份正整数估值都有得分>q 的分配。",
+      "definitions": "最优 PMMS 因子 ρ 是该实例所有完整分配得分的最大值。Lean 以各分配得分上界的等价条件编码这个上界。",
+      "dependencies": "依赖上一条的逐分配等价及有限完整分配的最大值。",
+      "hypotheses": "使用同一实例和同一 q，且 q 位于冻结题面指定的区间内。",
+      "nonvacuity": "所有者函数数目为 n^(n+6)，有限且至少为一，最大得分可达到。对任意所求实例均可给每位参与者至少一件物品，使其得分严格为正。",
+      "quantifiers": "存在逐规模权重，使每个所有者函数都满足切分见证条件。最内层的有序对与切分可随所有者函数改变。",
+      "scope_and_credit": "已发表推论 2 给出在基线上达到的最优值。固定上游 surplus_six_family 给出 AD0C 所用的显式正整数线性权重、互异严格排序、实满行秩族，其最优值恰为 78/79。前次独立评审核对的 AD3B 保持 Wang 的九件物品矩阵并达到 87151/88293。两组精确值均严格高于本题基线，因而这些构造的实例未达到本题所求的严格上界。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2c3924a5a566a13e1fc35843482cfea6da84873b7dacb4eaef73884ecba3ed5d",
+  "repository": "lean4human/L4H-20261214-092346-432E-SharpenSurplusSixPairwiseMaximinShareBound",
+  "reviewer_operation": "site-review-pzZW1Y919ZlCQP-eB2h2eKkiaIMLuK6UEpkw2KudUck",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定论文第 6 节第 2 项的原句把余量六和余量十九并列提出。沿前次独立评审，将余量六分句解释为对同页推论 2 全尺寸余量六上界作统一严格改进。第 2 节给出估值、完整划分、两路最大最小份额及分配得分的定义。附录 C.3–C.4 确定基线的精确分数与固定余量提升。冻结 README 第 5、9、13 行据此给出题面、引文和定义，冻结 Target.lean 的量词、域与见证关系逐条覆盖同一命题。已核验 Target.lean 的 1506 字节与当前实现及发布请求解码后的 Lean 输入一致，SHA-256 与待审摘要及前次评审一致。登记双语数学字段与实现对应字段一致。 [论文第 2 节](https://arxiv.org/pdf/2612.14349v1#page=3) [论文第 6 节与推论 2](https://arxiv.org/pdf/2612.14349v1#page=7) [论文附录 C.3–C.4](https://arxiv.org/pdf/2612.14349v1#page=14)",
+  "source_digest": "31b211920cb11bcd9bc487207b56fa0d00ee605fef508f8ae9aefc4f5743ebb9",
+  "target_id": "proposition"
+}
