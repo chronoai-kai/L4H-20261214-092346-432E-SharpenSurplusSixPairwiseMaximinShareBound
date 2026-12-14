@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-092346-432E-SharpenSurplusSixPairwiseMaximinShareBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "27898ca7f3199734832900d566a510e6e8467e201beab3ba39230e2508c0c9ab",
+      "source": {
+        "revision": "fb0d68e37f6d25a3ee55dd6ad2891775957e73ef",
+        "path": "README.md",
+        "sha256": "31b211920cb11bcd9bc487207b56fa0d00ee605fef508f8ae9aefc4f5743ebb9",
+        "authors": [
+          "Haoyu Wu",
+          "Zhe Hou",
+          "Jin Song Dong"
+        ],
+        "locator": "Section 6, item 2, the surplus-six clause, PDF page 7.",
+        "prior_credit": "Wu, Hou and Dong posed the question and established the uniform baseline via a lift of Malek’s archived LP profile."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there a single rational factor $q$ with $0\\le q<\\frac{73418961428898171}{74384579640240188}$ such that, for every integer $n\\ge 3$, some strictly positive integer additive profile on $n$ agents and exactly $n+6$ indivisible goods has optimal pairwise maximin share (PMMS) approximation factor at most $q$?",
+          "title": "A sharper surplus-six upper bound for additive pairwise maximin share",
+          "value": "The problem asks whether the best upper bound in the paper can be strictly lowered by a common amount across every agent count at surplus six."
+        },
+        "zh": {
+          "statement": "是否存在同一个有理数 $q$，满足 $0\\le q<\\frac{73418961428898171}{74384579640240188}$，使得对每个整数 $n\\ge 3$，都存在一个严格正整数可加赋值实例，恰有 $n$ 名参与者和 $n+6$ 件不可分物品，且最优两两最大最小份额（PMMS）近似因子至多为 $q$？",
+          "title": "改进余量为六时可加赋值的两两最大最小份额近似上界",
+          "value": "本题询问在恰好多六件物品时，能否为每个所求人数都给出低于论文中最强统一上界的同一个近似上界。"
+        }
+      }
+    }
+  }
 }
