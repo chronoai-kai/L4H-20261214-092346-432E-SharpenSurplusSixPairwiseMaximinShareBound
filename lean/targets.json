@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "27898ca7f3199734832900d566a510e6e8467e201beab3ba39230e2508c0c9ab",
-      "source": {
-        "revision": "fb0d68e37f6d25a3ee55dd6ad2891775957e73ef",
-        "path": "README.md",
-        "sha256": "31b211920cb11bcd9bc487207b56fa0d00ee605fef508f8ae9aefc4f5743ebb9",
-        "authors": [
-          "Haoyu Wu",
-          "Zhe Hou",
-          "Jin Song Dong"
-        ],
-        "locator": "Section 6, item 2, the surplus-six clause, PDF page 7.",
-        "prior_credit": "Wu, Hou and Dong posed the question and established the uniform baseline via a lift of Malek’s archived LP profile."
-      },
       "reading": {
         "en": {
           "statement": "Is there a single rational factor $q$ with $0\\le q<\\frac{73418961428898171}{74384579640240188}$ such that, for every integer $n\\ge 3$, some strictly positive integer additive profile on $n$ agents and exactly $n+6$ indivisible goods has optimal pairwise maximin share (PMMS) approximation factor at most $q$?",
@@ -37,7 +23,45 @@
           "title": "改进余量为六时可加赋值的两两最大最小份额近似上界",
           "value": "本题询问在恰好多六件物品时，能否为每个所求人数都给出低于论文中最强统一上界的同一个近似上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "基例 n=3 对应九件物品。分配得分封顶为 1，零基准有序对省略，空的正基准比值集合给出得分 1。q=0 在阈值区间内，但每个所求实例都存在让各人获得至少一件物品的分配，其得分严格为正。等于 q 的实例因子符合结论，等于基线的 q 因严格上界而排除。",
+        "correspondence": {
+          "conclusion": "在每个所求规模，所选实例的最优 PMMS 因子 ρ 至多为同一个 q。形式目标要求每个所有者函数都有一个不同参与者的有序对及一个正切分，使第一位参与者的自有束价值至多为 q 倍切分值。",
+          "correspondence": "给定分配和见证切分，将两侧最小值记为 c，则 0<c≤μ。由于 q≥0，vᵢ(Aᵢ)≤qc 蕴含 vᵢ(Aᵢ)/μ≤q。反过来，得分≤q<1 时，有限个有序对中有人取得正 μ 且比值≤q，取该池中实现 μ 的切分即可。对所有所有者函数要求这个等价条件，正好是 ρ≤q。",
+          "definitions": "令 μ 为有序对第一位参与者对两束并集的两路最大最小份额。题面的分配得分是 {1} 与所有正 μ 比值的最小值，实例因子是各完整分配得分的最大值。登记中英题面的公式、估值求和与两路基准公式逐字相同。得分条款的英文写出分子 vᵢ(Aᵢ)，中文用「自有束价值」表达同一量。两种语言的比值方向、得分截断、零基准及两个极值一致。",
+          "hypotheses": "先选 q∈ℚ，满足 0≤q<73418961428898171/74384579640240188。再对每个自然数 n≥3 选一张 n×(n+6) 的严格正整数权重矩阵，同一尺寸的矩阵适用于其所有分配。物品不可分，分配完整且允许空束。",
+          "reviewer": "site-review-pzZW1Y919ZlCQP-eB2h2eKkiaIMLuK6UEpkw2KudUck",
+          "scope": "以正整数可加估值、恰好余量六和 n≥3 为范围。把各规模的实例因子下确界记作 bₙ，目标等价于 supₙ bₙ<q_Malek。反向可在上确界与基线之间选有理数 q，再逐规模选因子低于 q 的实例。精确类下确界、余量十九、大于基例的额外物品填充及第 4 项的线性权重满秩要求各有独立的数学义务。",
+          "source_statement": "固定论文第 6 节第 2 项（PDF 第 7 页）要求 “sharpen the surplus-6 and surplus-19 barriers”。冻结题面承接余量六分句及推论 2 的逐规模基线，以一个共用的严格改进因子表述。 [原问与推论 2](https://arxiv.org/pdf/2612.14349v1#page=7)"
+        },
+        "dependencies": "冻结目标导入 Mathlib，所用定义为有限索引、有限集合、自然数求和、有理数及序。证据以冻结文本和目标摘要、论文第 2 节与第 6 节、推论 2、表 2、附录 C.3–C.4、当前实现及前次独立评审为依据。现有基线及相邻结果用于确定原问边界。",
+        "domains": "Fin n 和 Fin (n + 6) 分别索引参与者和物品。权重与束价值在 ℕ 中，乘法不等式在 ℚ 中。对每件物品指定唯一所有者恰好参数化所有完整带标号分配，有限子集与其池内补集给出两路切分。",
+        "evidence": {
+          "audit_sha256": "7cfba089d9388e8977180ad047490c47b35d0289b62d3c9049097915488be974",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2c3924a5a566a13e1fc35843482cfea6da84873b7dacb4eaef73884ecba3ed5d"
+        },
+        "nonvacuity": "每个所求规模都有正整数权重矩阵，例如全一矩阵。参与者非空，所有者函数空间非空，物品和有序对有限，每个池的切分空间也非空。由于 n+6>n，任何分配都有至少一个含两件物品的束，与另一参与者成对时可给出正切分。每个分配的不等式仍须实质满足。",
+        "preparer": "site-publication-fb0d68e37f6d25a3ee55dd6ad2891775957e73ef",
+        "reviewer": "site-review-pzZW1Y919ZlCQP-eB2h2eKkiaIMLuK6UEpkw2KudUck",
+        "source_sha256": "31b211920cb11bcd9bc487207b56fa0d00ee605fef508f8ae9aefc4f5743ebb9",
+        "target_digest": "27898ca7f3199734832900d566a510e6e8467e201beab3ba39230e2508c0c9ab"
+      },
+      "source": {
+        "authors": [
+          "Haoyu Wu",
+          "Zhe Hou",
+          "Jin Song Dong"
+        ],
+        "locator": "Section 6, item 2, the surplus-six clause, PDF page 7.",
+        "path": "README.md",
+        "prior_credit": "Wu, Hou and Dong posed the question and established the uniform baseline via a lift of Malek’s archived LP profile.",
+        "revision": "fb0d68e37f6d25a3ee55dd6ad2891775957e73ef",
+        "sha256": "31b211920cb11bcd9bc487207b56fa0d00ee605fef508f8ae9aefc4f5743ebb9"
+      },
+      "state": "ready",
+      "target_digest": "27898ca7f3199734832900d566a510e6e8467e201beab3ba39230e2508c0c9ab"
     }
   }
 }
